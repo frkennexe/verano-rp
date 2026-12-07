@@ -15,8 +15,6 @@ h1,h2,h3,.serif{font-family:Georgia,"Times New Roman",serif;letter-spacing:.01em
 a{color:inherit;text-decoration:none}
 canvas#fx{position:fixed;inset:0;z-index:0;pointer-events:none}
 #prog{position:fixed;top:0;left:0;height:4px;width:0;z-index:100;background:linear-gradient(90deg,var(--red),var(--blue));box-shadow:0 0 14px var(--blue)}
-.bar{position:fixed;top:0;left:0;right:0;height:4px;z-index:99;background:repeating-linear-gradient(90deg,var(--red) 0 60px,transparent 60px 120px,var(--blue) 120px 180px,transparent 180px 240px);background-size:240px 100%;animation:bar .9s steps(2) infinite;opacity:.0}
-@keyframes bar{50%{filter:hue-rotate(0deg) brightness(1.5)}}
 #loader{position:fixed;inset:0;z-index:200;background:var(--navy);display:grid;place-items:center;transition:opacity .8s,visibility .8s}
 #loader.off{opacity:0;visibility:hidden}
 #loader svg{width:min(60vw,260px)}
@@ -27,9 +25,6 @@ canvas#fx{position:fixed;inset:0;z-index:0;pointer-events:none}
 @keyframes pop{from{opacity:0;transform:scale(.4) rotate(-20deg)}to{opacity:1;transform:none}}
 #loader p{margin-top:18px;text-align:center;letter-spacing:.4em;font-size:12px;color:var(--gold);animation:fi .6s 1.3s both}
 @keyframes fi{from{opacity:0}to{opacity:1}}
-.gov{position:relative;z-index:5;background:#050914;border-bottom:1px solid #1b2850;font-size:12.5px;padding:7px 5vw;display:flex;gap:10px;align-items:center;color:var(--mut)}
-.gov b{color:var(--gold2)}
-.flag{width:22px;height:14px;background:linear-gradient(#0a3a8a 50%,#c9a24b 50%);border-radius:2px;flex:none}
 header{position:sticky;top:4px;z-index:50;display:flex;align-items:center;justify-content:space-between;padding:12px 5vw;background:rgba(7,13,31,.78);backdrop-filter:blur(14px);border-bottom:1px solid rgba(201,162,75,.35);transition:padding .3s}
 header.sm{padding:6px 5vw}
 .brand{display:flex;gap:12px;align-items:center}
@@ -51,7 +46,7 @@ nav a:hover:after,nav a.on:after{transform:scaleX(1)}
 main{position:relative;z-index:2}
 section{padding:80px 5vw;position:relative}
 .hero{min-height:calc(100vh - 70px);display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;overflow:hidden;padding-top:60px}
-.hero .bg{position:absolute;inset:-5%;background:url(img/stop.jpg) center/cover;filter:brightness(1.9) saturate(1.15) blur(2px);opacity:.28;transform:translateY(var(--py,0)) scale(1.1);animation:kb 24s ease-in-out infinite alternate}
+.hero .bg{position:absolute;inset:-5%;background:url(stop.jpg) center/cover;filter:brightness(1.9) saturate(1.15) blur(2px);opacity:.28;transform:translateY(var(--py,0)) scale(1.1);animation:kb 24s ease-in-out infinite alternate}
 @keyframes kb{to{transform:translateY(var(--py,0)) scale(1.22) translateX(-2%)}}
 .hero:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--navy) 5%,transparent 70%),linear-gradient(0deg,var(--navy),transparent 40%)}
 .hero>*{position:relative;z-index:3}
@@ -60,7 +55,6 @@ section{padding:80px 5vw;position:relative}
 @keyframes grow{from{width:0}}
 h1{font-size:clamp(44px,7vw,98px);line-height:1;margin:22px 0}
 h1 span{display:block}h1 span+span{color:var(--gold2)}
-@keyframes sh{to{background-position:200%}}
 .lead{max-width:560px;color:#c3cde4;font-size:18px}
 .cta{display:flex;gap:16px;margin-top:34px;flex-wrap:wrap}
 .seal{position:relative;width:min(80vw,420px);aspect-ratio:1;margin:auto}
@@ -84,12 +78,6 @@ h1 span{display:block}h1 span+span{color:var(--gold2)}
 .rv{opacity:0;transform:translateY(40px);transition:opacity .8s,transform .8s cubic-bezier(.2,.8,.2,1);transition-delay:var(--d,0s)}
 .rv.in{opacity:1;transform:none;filter:none}
 .rv.l{transform:translateX(-80px)}.rv.r{transform:translateX(80px)}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;max-width:1100px;margin:0 auto}
-.stat{text-align:center;padding:34px 10px;border:1px solid rgba(201,162,75,.3);background:linear-gradient(160deg,rgba(16,28,59,.9),rgba(7,13,31,.9));position:relative;overflow:hidden}
-.stat:before{content:"";position:absolute;top:0;left:-100%;width:100%;height:2px;background:linear-gradient(90deg,transparent,var(--gold2),transparent);animation:scan 3.5s infinite}
-@keyframes scan{to{left:100%}}
-.stat b{display:block;font-family:Georgia,serif;font-size:56px;color:var(--gold2);line-height:1}
-.stat span{font-size:12px;letter-spacing:.25em;color:var(--mut);text-transform:uppercase}
 .about{display:grid;grid-template-columns:1fr 1fr;gap:60px;max-width:1200px;margin:0 auto;align-items:center}
 .about p{color:#c3cde4;margin-bottom:16px}
 .frame{position:relative;border:1px solid var(--gold);padding:10px;background:var(--navy2)}
@@ -151,16 +139,15 @@ footer h5{color:var(--gold2);letter-spacing:.25em;font-size:12px;text-transform:
 footer a{display:block;padding:3px 0;transition:color .3s,padding .3s}
 footer a:hover{color:#fff;padding-left:8px}
 .legal{grid-column:1/-1;border-top:1px solid #1b2850;padding-top:20px;font-size:12px}
-@media(max-width:900px){.hero,.about{grid-template-columns:1fr}.depts,.stats,.steps{grid-template-columns:1fr 1fr}
+@media(max-width:900px){.hero,.about{grid-template-columns:1fr}.depts,.steps{grid-template-columns:1fr 1fr}
 .hb{display:none}.mn{display:flex}
 nav{position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:0;background:#070d1f;box-shadow:0 20px 40px rgba(0,0,0,.6);border-bottom:1px solid var(--gold);max-height:0;overflow:hidden;transition:max-height .4s}
 nav.on{max-height:420px}nav a{padding:14px 5vw;border-top:1px solid #1b2850}nav a:after{display:none}
 .rv.l,.rv.r{transform:translateY(40px)}
 .gal{grid-template-columns:1fr;grid-auto-rows:210px}.gal div{grid-column:span 1!important;grid-row:span 1!important}
 footer{grid-template-columns:1fr}.hero{padding-top:40px}.seal{width:min(78vw,340px)}}
-@media(max-width:560px){.depts,.stats,.steps{grid-template-columns:1fr}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none;filter:none}}
-</style>
+@media(max-width:560px){.depts,.steps{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none;filter:none}}</style>
 </head>
 <body>
 <div id="loader">
@@ -182,7 +169,7 @@ footer{grid-template-columns:1fr}.hero{padding-top:40px}.seal{width:min(78vw,340
 <div class="bg" id="hbg"></div>
 <div>
 <div class="eyebrow">Official Portal &middot; Est. 2026</div>
-<h1><span class="scr">VERANO</span><span class="scr">ROLEPLAY</span></h1>
+<h1><span>VERANO</span><span>ROLEPLAY</span></h1>
 <p class="lead">Serving and protecting Verano. Realistic law enforcement, fire and rescue, and civilian roleplay across Oceanside, Clark County and Juneway County.</p>
 <div class="cta"><a class="btn fill mg" href="#join">Join the Community</a><a class="btn mg" href="#departments">View Departments</a></div>
 </div>
@@ -201,9 +188,8 @@ footer{grid-template-columns:1fr}.hero{padding-top:40px}.seal{width:min(78vw,340
 <div class="scroll"></div>
 </section>
 <div class="ticker"><div id="tk"></div></div>
-
 <section id="about">
-<div class="sec-h rv"><div class="eyebrow" style="justify-content:center">About Verano RP</div><h2 class="scr">Welcome to Verano</h2><div class="rule"></div></div>
+<div class="sec-h rv"><div class="eyebrow" style="justify-content:center">About Verano RP</div><h2>Welcome to Verano</h2><div class="rule"></div></div>
 <div class="about">
 <div class="rv l">
 <p>Verano RP is a serious, structured Emergency Response: Liberty County community. Every session is run like a real government, with chain of command, procedure and accountability.</p>
@@ -211,41 +197,37 @@ footer{grid-template-columns:1fr}.hero{padding-top:40px}.seal{width:min(78vw,340
 <p>Whether you answer the radio as a trooper, run into a fire, or just live your civilian life, there is a place for you here.</p>
 <a class="btn mg" href="#apply" style="margin-top:12px">How to Apply</a>
 </div>
-<div class="frame rv r"><img src="img/trooper-sheriff.jpg" alt="Verano State Police and Juneway Sheriff vehicles"></div>
+<div class="frame rv r"><img src="trooper-sheriff.jpg" alt="Verano State Police and Juneway Sheriff vehicles"></div>
 </div>
 </section>
-
 <section id="departments">
-<div class="sec-h rv"><div class="eyebrow" style="justify-content:center">Public Safety</div><h2 class="scr">Departments</h2><p>Five agencies, one community. Select a department to learn about its role.</p><div class="rule"></div></div>
+<div class="sec-h rv"><div class="eyebrow" style="justify-content:center">Public Safety</div><h2>Departments</h2><p>Five agencies, one community. Select a department to learn about its role.</p><div class="rule"></div></div>
 <div class="depts">
-<article class="card rv" style="--d:0s"><div class="bd"><img src="img/vsp.png" alt="Verano State Police badge"></div><div class="tag">Highway Patrol</div><h3>Verano State Police</h3><p>Troopers patrol state highways, enforce traffic law and respond to statewide incidents.</p><a class="more" href="#apply">Apply</a></article>
-<article class="card rv" style="--d:.1s"><div class="bd"><img src="img/oceanside.png" alt="Oceanside Police Department badge"></div><div class="tag">City Police</div><h3>Oceanside Police Department</h3><p>Community policing for the city of Oceanside, from the pier to the downtown core.</p><a class="more" href="#apply">Apply</a></article>
-<article class="card rv" style="--d:.2s"><div class="bd"><img src="img/clark.png" alt="Clark County Sheriff badge"></div><div class="tag">County Law Enforcement</div><h3>Clark County Sheriff's Office</h3><p>County-wide law enforcement, civil process and rural patrol for Clark County.</p><a class="more" href="#apply">Apply</a></article>
-<article class="card rv" style="--d:.1s"><div class="bd"><img src="img/jsheriff.png" alt="Juneway County Sheriff badge"></div><div class="tag">County Law Enforcement</div><h3>Juneway County Sheriff's Office</h3><p>Integrity and pride to serve. Patrol, investigations and corrections in Juneway County.</p><a class="more" href="#apply">Apply</a></article>
-<article class="card rv" style="--d:.2s"><div class="bd"><img src="img/fire.png" alt="Juneway County Fire Rescue badge"></div><div class="tag">Fire &amp; Rescue</div><h3>Juneway County Fire Rescue</h3><p>Fire suppression, EMS and rescue operations. Est. 2026.</p><a class="more" href="#apply">Apply</a></article>
+<article class="card rv" style="--d:0s"><div class="bd"><img src="vsp.png" alt="Verano State Police badge"></div><div class="tag">Highway Patrol</div><h3>Verano State Police</h3><p>Troopers patrol state highways, enforce traffic law and respond to statewide incidents.</p><a class="more" href="#apply">Apply</a></article>
+<article class="card rv" style="--d:.1s"><div class="bd"><img src="oceanside.png" alt="Oceanside Police Department badge"></div><div class="tag">City Police</div><h3>Oceanside Police Department</h3><p>Community policing for the city of Oceanside, from the pier to the downtown core.</p><a class="more" href="#apply">Apply</a></article>
+<article class="card rv" style="--d:.2s"><div class="bd"><img src="clark.png" alt="Clark County Sheriff badge"></div><div class="tag">County Law Enforcement</div><h3>Clark County Sheriff's Office</h3><p>County-wide law enforcement, civil process and rural patrol for Clark County.</p><a class="more" href="#apply">Apply</a></article>
+<article class="card rv" style="--d:.1s"><div class="bd"><img src="jsheriff.png" alt="Juneway County Sheriff badge"></div><div class="tag">County Law Enforcement</div><h3>Juneway County Sheriff's Office</h3><p>Integrity and pride to serve. Patrol, investigations and corrections in Juneway County.</p><a class="more" href="#apply">Apply</a></article>
+<article class="card rv" style="--d:.2s"><div class="bd"><img src="fire.png" alt="Juneway County Fire Rescue badge"></div><div class="tag">Fire &amp; Rescue</div><h3>Juneway County Fire Rescue</h3><p>Fire suppression, EMS and rescue operations. Est. 2026.</p><a class="more" href="#apply">Apply</a></article>
 <article class="card rv" style="--d:.3s"><div class="bd"><img src="logo.svg" alt="Verano RP logo" style="height:150px"></div><div class="tag">Civilian Operations</div><h3>Civilians &amp; Public</h3><p>Own a business, drive the highways and build a story as a citizen of Verano.</p><a class="more" href="#join">Join</a></article>
 </div>
 </section>
-
 <section id="vsp">
-<div class="sec-h rv"><div class="eyebrow" style="justify-content:center">Trooper Spotlight</div><h2 class="scr">Verano State Police</h2><p>Drag to reveal the cruiser.</p><div class="rule"></div></div>
-<div class="cmp rv" id="cmp"><img src="img/vsp.jpg" alt="State Trooper cruiser"><img class="top" src="img/vsp-blur.jpg" alt=""><span style="left:14px">NIGHT SHIFT</span><span style="right:14px">UNIT 2001</span><div class="hd"></div></div>
+<div class="sec-h rv"><div class="eyebrow" style="justify-content:center">Trooper Spotlight</div><h2>Verano State Police</h2><p>Drag to reveal the cruiser.</p><div class="rule"></div></div>
+<div class="cmp rv" id="cmp"><img src="vsp.jpg" alt="State Trooper cruiser"><img class="top" src="vsp-blur.jpg" alt=""><span style="left:14px">NIGHT SHIFT</span><span style="right:14px">UNIT 2001</span><div class="hd"></div></div>
 </section>
-
 <section id="gallery">
-<div class="sec-h rv"><div class="eyebrow" style="justify-content:center">Public Record</div><h2 class="scr">Patrol Gallery</h2><div class="rule"></div></div>
+<div class="sec-h rv"><div class="eyebrow" style="justify-content:center">Public Record</div><h2>Patrol Gallery</h2><div class="rule"></div></div>
 <div class="gal" id="gal">
-<div class="rv"><img src="img/stop.jpg" alt="Traffic stop at night"></div>
-<div class="rv" style="--d:.1s"><img src="img/sheriff-rear.jpg" alt="Juneway Sheriff and State Trooper"></div>
-<div class="rv"><img src="img/gas.jpg" alt="Sheriff units at the gas station"></div>
-<div class="rv" style="--d:.1s"><img src="img/lot.jpg" alt="Deputies and units"></div>
-<div class="rv" style="--d:.2s"><img src="img/lot2.jpg" alt="Sheriff squad briefing"></div>
+<div class="rv"><img src="stop.jpg" alt="Traffic stop at night"></div>
+<div class="rv" style="--d:.1s"><img src="sheriff-rear.jpg" alt="Juneway Sheriff and State Trooper"></div>
+<div class="rv"><img src="gas.jpg" alt="Sheriff units at the gas station"></div>
+<div class="rv" style="--d:.1s"><img src="lot.jpg" alt="Deputies and units"></div>
+<div class="rv" style="--d:.2s"><img src="lot2.jpg" alt="Sheriff squad briefing"></div>
 </div>
 </section>
 <div id="lb"><img alt=""></div>
-
 <section id="apply">
-<div class="sec-h rv"><div class="eyebrow" style="justify-content:center">Careers</div><h2 class="scr">Join the Service</h2><div class="rule"></div></div>
+<div class="sec-h rv"><div class="eyebrow" style="justify-content:center">Careers</div><h2>Join the Service</h2><div class="rule"></div></div>
 <div class="steps">
 <div class="step rv" style="--d:0s"><h4>Join Discord</h4><p>Enter the community server and read the information channels.</p></div>
 <div class="step rv" style="--d:.1s"><h4>Verify</h4><p>Link your Roblox account and complete verification.</p></div>
@@ -253,9 +235,8 @@ footer{grid-template-columns:1fr}.hero{padding-top:40px}.seal{width:min(78vw,340
 <div class="step rv" style="--d:.3s"><h4>Train &amp; Serve</h4><p>Complete orientation, then hit the streets.</p></div>
 </div>
 </section>
-
 <section id="rules">
-<div class="sec-h rv"><div class="eyebrow" style="justify-content:center">State Code</div><h2 class="scr">Community Rules</h2><p>Sample statutes. Replace with your official rules.</p><div class="rule"></div></div>
+<div class="sec-h rv"><div class="eyebrow" style="justify-content:center">State Code</div><h2>Community Rules</h2><p>Sample statutes. Replace with your official rules.</p><div class="rule"></div></div>
 <div class="acc rv">
 <details open><summary>Article I: Respect</summary><p>Treat every member with respect. Harassment, discrimination and toxicity are not tolerated.</p></details>
 <details><summary>Article II: Realistic Roleplay</summary><p>No fail roleplay, no cop baiting and no random deathmatch. Stay in character and follow scene logic.</p></details>
@@ -263,10 +244,9 @@ footer{grid-template-columns:1fr}.hero{padding-top:40px}.seal{width:min(78vw,340
 <details><summary>Article IV: Roblox &amp; ER:LC Terms</summary><p>All members must follow the Roblox Community Standards and ER:LC rules.</p></details>
 </div>
 </section>
-
 <section class="join" id="join">
 <div class="eyebrow" style="justify-content:center">Your Service Begins Here</div>
-<h2 class="serif scr">Join Verano RP</h2>
+<h2 class="serif">Join Verano RP</h2>
 <p class="lead" style="margin:0 auto 34px">Answer the call. Serve Verano.</p>
 <a class="btn fill mg" href="https://discord.gg/vwl" target="_blank" rel="noopener" id="dc">Join Our Discord</a>
 <p style="margin-top:16px;color:var(--mut);font-size:14px;letter-spacing:.1em">discord.gg/vwl</p>
@@ -279,102 +259,113 @@ footer{grid-template-columns:1fr}.hero{padding-top:40px}.seal{width:min(78vw,340
 <div class="legal">&copy; 2026 Verano RP. All rights reserved. Roleplay only. In an actual emergency, call your local emergency number.</div>
 </footer>
 <script>
-(function(){
-var $=function(s,r){return(r||document).querySelector(s)},$$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
-var ld=$('#loader');
-function hide(){ld.classList.add('off');boot()}
-var booted=false;
-function boot(){if(booted)return;booted=true;io();}
-setTimeout(hide,2600);
-document.addEventListener('mousemove',function(e){document.body.style.setProperty('--mx',e.clientX+'px');document.body.style.setProperty('--my',e.clientY+'px')});
-var tk=['Welcome to Verano RP','Verano State Police recruiting','Oceanside PD patrols active','Clark County Sheriff hiring','Juneway Fire Rescue est. 2026','Sessions run daily','Join the Discord'];
-var h='';for(var i=0;i<2;i++){tk.forEach(function(t){h+='<b>&#9733;</b>'+t})}
-$('#tk').innerHTML=h;
-var hd=$('#hd'),pg=$('#prog'),hbg=$('#hbg'),secs=$$('main section[id]'),links=$$('#nv a');
-function sc(){
-var y=window.scrollY,m=document.body.scrollHeight-innerHeight;
-pg.style.width=(y/m*100)+'%';
-hd.classList.toggle('sm',y>80);
-hbg.style.setProperty('--py',(y*.25)+'px');
-var cur='home';
-secs.forEach(function(s){if(s.getBoundingClientRect().top<innerHeight*.4)cur=s.id});
-links.forEach(function(a){a.classList.toggle('on',a.getAttribute('href')==='#'+cur)});
+const q = (a, b) => (b || document).querySelector(a);
+const qa = (a, b) => [...(b || document).querySelectorAll(a)];
+const a = q('#loader');
+let b = false;
+setTimeout(() => {
+  a.classList.add('off');
+  if (b) return;
+  b = true;
+  c();
+}, 2600);
+document.addEventListener('mousemove', e => {
+  document.body.style.setProperty('--mx', e.clientX + 'px');
+  document.body.style.setProperty('--my', e.clientY + 'px');
+});
+const d = ['Welcome to Verano RP', 'Verano State Police recruiting', 'Oceanside PD patrols active', 'Clark County Sheriff hiring', 'Juneway Fire Rescue est. 2026', 'Sessions run daily', 'Join the Discord'];
+let f = '';
+for (let i = 0; i < 2; i++) d.forEach(t => f += '<b>&#9733;</b>' + t);
+q('#tk').innerHTML = f;
+const g = q('#hd'), h = q('#prog'), k = q('#hbg'), l = qa('main section[id]'), m = qa('#nv a');
+function n() {
+  const y = scrollY, x = document.body.scrollHeight - innerHeight;
+  h.style.width = (y / x * 100) + '%';
+  g.classList.toggle('sm', y > 80);
+  k.style.setProperty('--py', (y * .25) + 'px');
+  let o = 'home';
+  l.forEach(s => { if (s.getBoundingClientRect().top < innerHeight * .4) o = s.id });
+  m.forEach(e => e.classList.toggle('on', e.getAttribute('href') === '#' + o));
 }
-addEventListener('scroll',sc,{passive:true});sc();
-var chars='ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789#%&';
-function scr(el){
-var t=el.getAttribute('data-t')||el.textContent;el.setAttribute('data-t',t);
-var n=0;
-var iv=setInterval(function(){
-var o='';
-for(var i=0;i<t.length;i++){o+=(t[i]===' '||i<n)?t[i]:chars[Math.floor(Math.random()*chars.length)]}
-el.textContent=o;n+=.6;
-if(n>=t.length){el.textContent=t;clearInterval(iv)}
-},40);
+addEventListener('scroll', n, { passive: true });
+n();
+function c() {
+  const o = new IntersectionObserver(es => {
+    es.forEach(e => {
+      if (!e.isIntersecting) return;
+      e.target.classList.add('in');
+      o.unobserve(e.target);
+    });
+  }, { threshold: .15 });
+  qa('.rv').forEach(e => o.observe(e));
 }
-function count(el){
-var to=+el.getAttribute('data-count'),s=performance.now(),d=1800;
-function f(t){var p=Math.min((t-s)/d,1),e=1-Math.pow(1-p,4);el.textContent=Math.round(to*e);if(p<1)requestAnimationFrame(f)}
-requestAnimationFrame(f);
-}
-function io(){
-var ob=new IntersectionObserver(function(es){
-es.forEach(function(e){
-if(!e.isIntersecting)return;
-var el=e.target;el.classList.add('in');
-if(el.hasAttribute&&el.hasAttribute('data-count'))count(el);
-
-ob.unobserve(el);
+qa('.card').forEach(e => {
+  e.addEventListener('mousemove', v => {
+    const r = e.getBoundingClientRect(), x = (v.clientX - r.left) / r.width, y = (v.clientY - r.top) / r.height;
+    e.style.setProperty('--ry', ((x - .5) * 16) + 'deg');
+    e.style.setProperty('--rx', ((.5 - y) * 16) + 'deg');
+    e.style.setProperty('--sx', (x * 100) + '%');
+    e.style.setProperty('--sy', (y * 100) + '%');
+  });
+  e.addEventListener('mouseleave', () => {
+    e.style.setProperty('--rx', '0deg');
+    e.style.setProperty('--ry', '0deg');
+  });
 });
-},{threshold:.15});
-$$('.rv,.scr,[data-count]').forEach(function(el){ob.observe(el)});
-$$('.stat').forEach(function(s){var b=s.querySelector('b');var o2=new IntersectionObserver(function(es){if(es[0].isIntersecting){count(b);o2.disconnect()}},{threshold:.4});o2.observe(s)});
-}
-$$('.card').forEach(function(c){
-c.addEventListener('mousemove',function(e){
-var r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
-c.style.setProperty('--ry',((x-.5)*16)+'deg');c.style.setProperty('--rx',((.5-y)*16)+'deg');
-c.style.setProperty('--sx',(x*100)+'%');c.style.setProperty('--sy',(y*100)+'%');
+qa('.mg').forEach(e => {
+  e.addEventListener('mousemove', v => {
+    const r = e.getBoundingClientRect();
+    e.style.transform = 'translate(' + ((v.clientX - r.left - r.width / 2) * .2) + 'px,' + ((v.clientY - r.top - r.height / 2) * .3) + 'px)';
+  });
+  e.addEventListener('mouseleave', () => e.style.transform = '');
 });
-c.addEventListener('mouseleave',function(){c.style.setProperty('--rx','0deg');c.style.setProperty('--ry','0deg')});
-});
-$$('.mg').forEach(function(b){
-b.addEventListener('mousemove',function(e){var r=b.getBoundingClientRect();b.style.transform='translate('+((e.clientX-r.left-r.width/2)*.2)+'px,'+((e.clientY-r.top-r.height/2)*.3)+'px)'});
-b.addEventListener('mouseleave',function(){b.style.transform=''});
-});
-var cmp=$('#cmp'),drag=false;
-function mv(x){var r=cmp.getBoundingClientRect(),p=Math.max(0,Math.min(100,(x-r.left)/r.width*100));cmp.style.setProperty('--p',p+'%')}
-cmp.addEventListener('pointerdown',function(e){drag=true;auto=false;mv(e.clientX)});
-addEventListener('pointerup',function(){drag=false});
-addEventListener('pointermove',function(e){if(drag)mv(e.clientX)});
-var auto=true,ph=0;
-(function an(){if(auto){ph+=.012;cmp.style.setProperty('--p',(50+Math.sin(ph)*40)+'%')}requestAnimationFrame(an)})();
-var lb=$('#lb'),li=$('#lb img');
-$$('#gal div').forEach(function(d){d.addEventListener('click',function(){li.src=d.querySelector('img').src;lb.classList.add('on')})});
-lb.addEventListener('click',function(){lb.classList.remove('on')});
-addEventListener('keydown',function(e){if(e.key==='Escape')lb.classList.remove('on')});
-var cv=$('#fx'),cx=cv.getContext('2d'),W,H,P=[];
-function rs(){W=cv.width=innerWidth;H=cv.height=innerHeight}
-rs();addEventListener('resize',rs);
-for(var i=0;i<28;i++)P.push({x:Math.random()*innerWidth,y:Math.random()*innerHeight,r:Math.random()*2+.5,vx:(Math.random()-.5)*.3,vy:-Math.random()*.5-.1,c:Math.random()>.5?'42,161,255':'229,38,59'});
-var fl=0;
-(function dr(t){
-cx.clearRect(0,0,W,H);
-var ph=Math.floor(t/450)%2;
-var g=cx.createLinearGradient(0,0,W,0);
-g.addColorStop(0,'rgba(229,38,59,'+(ph?.0:.09)+')');g.addColorStop(.5,'rgba(0,0,0,0)');g.addColorStop(1,'rgba(42,161,255,'+(ph?.09:.0)+')');
-cx.fillStyle=g;cx.fillRect(0,0,W,H);
-P.forEach(function(p){
-p.x+=p.vx;p.y+=p.vy;if(p.y<-5){p.y=H+5;p.x=Math.random()*W}
-cx.beginPath();cx.fillStyle='rgba('+p.c+',.45)';cx.shadowBlur=8;cx.shadowColor='rgb('+p.c+')';cx.arc(p.x,p.y,p.r,0,6.3);cx.fill();
-});
-cx.shadowBlur=0;
-
-requestAnimationFrame(dr);
-})(0);
-var mn=$('#mn'),nv=$('#nv');mn.addEventListener('click',function(){mn.classList.toggle('on');nv.classList.toggle('on')});links.forEach(function(a){a.addEventListener('click',function(){mn.classList.remove('on');nv.classList.remove('on')})});
-
+const p = q('#cmp');
+let r = false, s = true, t = 0;
+const u = x => {
+  const w = p.getBoundingClientRect();
+  p.style.setProperty('--p', Math.max(0, Math.min(100, (x - w.left) / w.width * 100)) + '%');
+};
+p.addEventListener('pointerdown', e => { r = true; s = false; u(e.clientX) });
+addEventListener('pointerup', () => r = false);
+addEventListener('pointermove', e => { if (r) u(e.clientX) });
+(function v() {
+  if (s) { t += .012; p.style.setProperty('--p', (50 + Math.sin(t) * 40) + '%') }
+  requestAnimationFrame(v);
 })();
+const w = q('#lb'), x = q('#lb img');
+qa('#gal div').forEach(e => e.addEventListener('click', () => { x.src = e.querySelector('img').src; w.classList.add('on') }));
+w.addEventListener('click', () => w.classList.remove('on'));
+addEventListener('keydown', e => { if (e.key === 'Escape') w.classList.remove('on') });
+const y = q('#fx'), z = y.getContext('2d'), P = [];
+let W, H;
+const R = () => { W = y.width = innerWidth; H = y.height = innerHeight };
+R();
+addEventListener('resize', R);
+for (let i = 0; i < 28; i++) P.push({ x: Math.random() * innerWidth, y: Math.random() * innerHeight, r: Math.random() * 2 + .5, a: (Math.random() - .5) * .3, b: -Math.random() * .5 - .1, c: Math.random() > .5 ? '42,161,255' : '229,38,59' });
+(function D(T) {
+  z.clearRect(0, 0, W, H);
+  const o = Math.floor(T / 450) % 2, j = z.createLinearGradient(0, 0, W, 0);
+  j.addColorStop(0, 'rgba(229,38,59,' + (o ? 0 : .09) + ')');
+  j.addColorStop(.5, 'rgba(0,0,0,0)');
+  j.addColorStop(1, 'rgba(42,161,255,' + (o ? .09 : 0) + ')');
+  z.fillStyle = j;
+  z.fillRect(0, 0, W, H);
+  P.forEach(e => {
+    e.x += e.a; e.y += e.b;
+    if (e.y < -5) { e.y = H + 5; e.x = Math.random() * W }
+    z.beginPath();
+    z.fillStyle = 'rgba(' + e.c + ',.45)';
+    z.shadowBlur = 8;
+    z.shadowColor = 'rgb(' + e.c + ')';
+    z.arc(e.x, e.y, e.r, 0, 6.3);
+    z.fill();
+  });
+  z.shadowBlur = 0;
+  requestAnimationFrame(D);
+})(0);
+const M = q('#mn'), N = q('#nv');
+M.addEventListener('click', () => { M.classList.toggle('on'); N.classList.toggle('on') });
+m.forEach(e => e.addEventListener('click', () => { M.classList.remove('on'); N.classList.remove('on') }));
 </script>
 </body>
 </html>
